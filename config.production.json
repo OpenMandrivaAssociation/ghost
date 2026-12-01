@@ -1,0 +1,31 @@
+{
+  "url": "http://127.0.0.1:2368",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 2368
+  },
+  "database": {
+    "client": "sqlite3",
+    "connection": {
+      "filename": "/var/lib/ghost/content/data/ghost.db"
+    },
+    "useNullAsDefault": true
+  },
+  "paths": {
+    "contentPath": "/var/lib/ghost/content"
+  },
+  "logging": {
+    "level": "info",
+    "rotation": {
+      "enabled": false
+    },
+    "transports": ["stdout"]
+  },
+  "security": {
+    "staffDeviceVerification": false
+  },
+  "mail": {
+    "transport": "Direct",
+    "from": "Ghost <ghost@localhost>"
+  }
+}

@@ -1,0 +1,38 @@
+--- a/core/server/services/media-inliner/index.js
++++ b/core/server/services/media-inliner/index.js
+@@ -63,9 +63,17 @@
+         // module: commonjs, which resolves via Node's require(esm). The inliner
+         // calls it on the first download, not at boot.
+         loadFileType: () => Promise.resolve().then(() => __importStar(require('file-type'))),
+-        // Pulls in libheif-js, a WASM codec costing ~50ms to load, so the inliner
+-        // only calls it when a HEIC file needs converting.
+-        loadHeicConvert: () => require('heic-convert'),
++        // HEIC goes through sharp, which uses the system libvips and libheif.
++        // The result matches heic-convert's {buffer, format} function.
++        loadHeicConvert: () => {
++            const sharp = require('sharp');
++            return ({buffer, format}) => {
++                if (String(format).toUpperCase() !== 'JPEG') {
++                    throw new Error(`Unsupported HEIC output format ${format}`);
++                }
++                return sharp(buffer).jpeg().toBuffer();
++            };
++        },
+         dispatchJob: (job) => jobsService.getInstance().dispatch(job),
+         getMediaStorage: async (extension, fileBuffer) => {
+             const imageExtensions = config.get('uploads').images.extensions;
+--- a/core/server/services/media-inliner/external-media-inliner.js
++++ b/core/server/services/media-inliner/external-media-inliner.js
+@@ -327,10 +327,8 @@
+ 
+     // If the file is heic or heif, attempt to convert it to jpeg
+     if (extension === 'heic' || extension === 'heif') {
+-      // Lazy: the root's loader pulls in libheif-js, a WASM codec costing ~50ms
+-      // to load at boot. Deliberately outside the try — a missing codec is not a
+-      // conversion error, and swallowing it would store an unconvertible .heic
+-      // in its place.
++      // Deliberately outside the try — a missing codec is not a conversion
++      // error, and swallowing it would store an unconvertible .heic in its place.
+       const convert = this.#loadHeicConvert();
+ 
+       try {
