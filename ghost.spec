@@ -269,10 +269,14 @@ node -e 'const Database = require("better-sqlite3"); const db = new Database(":m
 node -e 'const sharp = require("sharp"); sharp({create:{width:8,height:8,channels:3,background:"red"}}).heif({compression:"av1"}).toBuffer().then(function (buf) { return sharp(buf).jpeg().toBuffer(); }).then(function (jpeg) { if (jpeg.length < 20) process.exit(1); console.log("avif-jpeg", jpeg.length); }).catch(function (err) { console.error(err); process.exit(1); });'
 sqlnode=$(find . -name better_sqlite3.node -print -quit)
 sharpnode=$(find . -name 'sharp-*.node' -print -quit)
-ldd "$sqlnode" | grep -q 'libsqlite3.so.0'
-ldd "$sharpnode" | grep -q 'libvips-cpp.so.42'
-if ldd "$sqlnode" "$sharpnode" | grep -q 'not found'; then
-	ldd "$sqlnode" "$sharpnode"
+# Do not pipe ldd into grep -q. pipefail turns grep's early SIGPIPE into
+# a failed check even when the libraries are present.
+ldd "$sqlnode" > %{_builddir}/ghost-ldd-sql 2>&1 || true
+ldd "$sharpnode" > %{_builddir}/ghost-ldd-sharp 2>&1 || true
+grep -q 'libsqlite3.so.0' %{_builddir}/ghost-ldd-sql
+grep -q 'libvips-cpp.so.42' %{_builddir}/ghost-ldd-sharp
+if grep -q 'not found' %{_builddir}/ghost-ldd-sql %{_builddir}/ghost-ldd-sharp; then
+	cat %{_builddir}/ghost-ldd-sql %{_builddir}/ghost-ldd-sharp
 	exit 1
 fi
 
