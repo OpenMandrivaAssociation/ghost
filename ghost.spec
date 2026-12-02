@@ -16,7 +16,7 @@
 %global dont_relink 1
 
 Name:		ghost
-Version:	6.79.0
+Version:	6.80.0
 Release:	1
 Summary:	Publishing platform
 Group:		System/Servers
