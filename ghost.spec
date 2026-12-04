@@ -16,7 +16,7 @@
 %global dont_relink 1
 
 Name:		ghost
-Version:	6.80.0
+Version:	6.81.0
 Release:	1
 Summary:	Publishing platform
 Group:		System/Servers
@@ -32,7 +32,7 @@ Source0:	https://github.com/TryGhost/Ghost/releases/download/v%{version}/ghost-%
 Source1:	ghost-modules-%{version}.tar.xz
 Source2:	config.production.json
 Source3:	README.install.md
-# Accept the distribution Node. Upstream allows 22 and 24 only.
+# Accept the distribution Node. Upstream allows 22, 24, and 26.
 Patch0:		ghost-node-engines.patch
 # Convert HEIC with sharp and the system libvips, not a bundled WASM codec.
 Patch1:		ghost-heic-sharp.patch
