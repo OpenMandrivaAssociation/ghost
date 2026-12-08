@@ -16,7 +16,7 @@
 %global dont_relink 1
 
 Name:		ghost
-Version:	6.81.2
+Version:	6.82.0
 Release:	1
 Summary:	Publishing platform
 Group:		System/Servers
@@ -75,7 +75,7 @@ set -e
 %autopatch -p1 -M 1
 tar -xf %{SOURCE1}
 %autopatch -p1 -m 2
-grep -q 'pkg-config --libs sqlite3' node_modules/.pnpm/better-sqlite3@13.1.1/node_modules/better-sqlite3/binding.gyp
+grep -q 'pkg-config --libs sqlite3' node_modules/.pnpm/better-sqlite3@13.2.0/node_modules/better-sqlite3/binding.gyp
 grep -q "require('sharp')" core/server/services/media-inliner/index.js
 test -L node_modules/sharp
 

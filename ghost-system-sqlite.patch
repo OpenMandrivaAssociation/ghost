@@ -1,5 +1,5 @@
---- a/node_modules/.pnpm/better-sqlite3@13.1.1/node_modules/better-sqlite3/binding.gyp
-+++ b/node_modules/.pnpm/better-sqlite3@13.1.1/node_modules/better-sqlite3/binding.gyp
+--- a/node_modules/.pnpm/better-sqlite3@13.2.0/node_modules/better-sqlite3/binding.gyp
++++ b/node_modules/.pnpm/better-sqlite3@13.2.0/node_modules/better-sqlite3/binding.gyp
 @@ -1,60 +1,24 @@
 -# ===
 -# This is the main GYP file, which builds better-sqlite3 with SQLite itself.
