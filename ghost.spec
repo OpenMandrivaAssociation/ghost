@@ -41,7 +41,6 @@ Patch1:		ghost-heic-sharp.patch
 # is unpacked, because the gyp file lives in that tree.
 Patch2:		ghost-system-sqlite.patch
 
-BuildRequires:	clang
 BuildRequires:	make
 BuildRequires:	nodejs >= 22.24.0
 BuildRequires:	pkgconfig(sqlite3)
