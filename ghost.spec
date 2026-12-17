@@ -16,7 +16,7 @@
 %global dont_relink 1
 
 Name:		ghost
-Version:	6.84.0
+Version:	6.84.1
 Release:	1
 Summary:	Publishing platform
 Group:		System/Servers
@@ -32,8 +32,8 @@ Source0:	https://github.com/TryGhost/Ghost/releases/download/v%{version}/ghost-%
 Source1:	ghost-modules-%{version}.tar.xz
 Source2:	config.production.json
 Source3:	README.install.md
-# Accept the distribution Node. 6.84 requires ^26.15.0 on the 26
-# line; cooker is 26.14, which satisfies >=22.24.0.
+# Accept the distribution Node. 6.84.1 requires ^26.15.0 on the 26
+# line. The engines patch allows >=22.24.0, which cooker satisfies.
 Patch0:		ghost-node-engines.patch
 # Convert HEIC with sharp and the system libvips, not a bundled WASM codec.
 Patch1:		ghost-heic-sharp.patch
