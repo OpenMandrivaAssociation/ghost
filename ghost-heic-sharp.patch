@@ -1,6 +1,6 @@
 --- a/core/server/services/media-inliner/index.js
 +++ b/core/server/services/media-inliner/index.js
-@@ -63,9 +63,17 @@
+@@ -62,9 +62,17 @@
          // module: commonjs, which resolves via Node's require(esm). The inliner
          // calls it on the first download, not at boot.
          loadFileType: () => Promise.resolve().then(() => __importStar(require('file-type'))),
