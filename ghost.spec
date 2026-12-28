@@ -1,4 +1,4 @@
-%define appdir /usr/lib/ghost
+%define appdir %{_prefix}/lib/ghost
 
 # Vendored JavaScript. The typelib fileattr matches every .js file and
 # walks the typelib directories for each match. Nothing here is a typelib.
