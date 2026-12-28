@@ -14,6 +14,12 @@
 %global dont_clean_files 1
 # relink_symlinks mis-resolves relative pnpm links and does not fix them.
 %global dont_relink 1
+# bare-* prebuilds are named by platform. Only this one is loaded here.
+%ifarch aarch64
+%define ghost_prebuild linux-arm64
+%else
+%define ghost_prebuild linux-x64
+%endif
 
 Name:		ghost
 Version:	6.85.2
@@ -131,6 +137,12 @@ find %{buildroot}%{appdir} -name '*.map' -delete
 # node-gyp's obj.target copies are not what Node loads.
 # -depth so find does not walk a directory it just deleted.
 find %{buildroot}%{appdir} -depth -type d -name obj.target -exec rm -rf {} +
+# bare-* ships Android prebuilds linked to Bionic. Their DT_NEEDED
+# entries are unversioned libc.so, libdl.so and libm.so. The ELF
+# dependency generator turns those into Requires that cooker cannot
+# install. Linux loads prebuilds/%{ghost_prebuild} only.
+find %{buildroot}%{appdir}/node_modules -type d -path '*/prebuilds/*' \
+	! -name '%{ghost_prebuild}' -prune -exec rm -rf {} +
 find %{buildroot}%{appdir} -name '*.o' -delete
 find %{buildroot}%{appdir} \( -name '*~' -o -name '*.bak' -o -name '*.orig' -o -name '*.rej' \) -delete
 # rpmlint rejects "#!/usr/bin/env node". The distro node is /usr/bin/node.
